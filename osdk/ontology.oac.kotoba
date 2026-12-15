@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-4221
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communitytraveldesk.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-4221")
+  (:iri-base "https://itonami.cloud/ns/community-travel-desk#")
+
+  (class :community-travel-desk/TravelerRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:community-travel-desk/DomainGovernedArtifact])
+    (:primary-key :community-travel-desk/requestId)
+    (:required [:community-travel-desk/requestId :community-travel-desk/travelerName :community-travel-desk/originLocation :community-travel-desk/destinationLocation :community-travel-desk/departureDate :community-travel-desk/returnDate :community-travel-desk/budgetCeiling :community-travel-desk/proposalId])
+    (:invariant "An operation must be one the catalog names; an op that was never offered is refused, not ignored.")
+    (:meaning "Hard invariant enforcement"))
+
+  (class :community-travel-desk/TravelOffering
+    (:extends [:kotoba/Resource])
+    (:implements [:community-travel-desk/DomainGovernedArtifact])
+    (:primary-key :community-travel-desk/offeringId)
+    (:required [:community-travel-desk/offeringId :community-travel-desk/opName :community-travel-desk/description :community-travel-desk/basePrice :community-travel-desk/capacity :community-travel-desk/isActive :community-travel-desk/requestId :community-travel-desk/proposalId])
+    (:invariant "All booking arithmetic (base price, discounts, totals) must be exact; no rounding drift is permitted.")
+    (:meaning "Hard invariant enforcement"))
+
+  (class :community-travel-desk/BookingProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:community-travel-desk/DomainGovernedArtifact])
+    (:primary-key :community-travel-desk/proposalId)
+    (:required [:community-travel-desk/proposalId :community-travel-desk/totalCost :community-travel-desk/discountApplied :community-travel-desk/status :community-travel-desk/governorDecision :community-travel-desk/verdictId])
+    (:invariant "State transitions follow intake → advise → govern → decide → commit/hold with human-approval interrupt; no stage may be skipped.")
+    (:meaning "State machine constraint"))
+
+  (class :community-travel-desk/GovernorVerdict
+    (:extends [:kotoba/Resource])
+    (:implements [:community-travel-desk/DomainGovernedArtifact])
+    (:primary-key :community-travel-desk/verdictId)
+    (:required [:community-travel-desk/verdictId :community-travel-desk/decision :community-travel-desk/invariantsChecked :community-travel-desk/invariantsPassed :community-travel-desk/rationale :community-travel-desk/evaluatedAt :community-travel-desk/entryId])
+    (:invariant "An op is reachable by being named in the catalog; it cannot be reached by not being mentioned.")
+    (:meaning "Access control constraint"))
+
+  (class :community-travel-desk/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-travel-desk/DomainGovernedArtifact])
+    (:primary-key :community-travel-desk/entryId)
+    (:required [:community-travel-desk/entryId :community-travel-desk/pipelineStage :community-travel-desk/actorId :community-travel-desk/payloadHash :community-travel-desk/recordedAt])
+    (:invariant "Audit ledger entries are append-only and hash-verified; no entry may be modified after recording.")
+    (:meaning "Data integrity constraint"))
+
+  (class :community-travel-desk/IdentityCredential
+    (:extends [:kotoba/Resource])
+    (:implements [:community-travel-desk/DomainGovernedArtifact])
+    (:primary-key :community-travel-desk/credentialId)
+    (:required [:community-travel-desk/credentialId :community-travel-desk/subjectName :community-travel-desk/role :community-travel-desk/issuedAt :community-travel-desk/expiresAt :community-travel-desk/isRevoked])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An identity record used for authentication and authorization within the travel desk pipeline, managed via app/scripts/identity.mjs."))
+
+  (relation :community-travel-desk/requestToOffering
+    (:from :community-travel-desk/TravelerRequest)
+    (:to :community-travel-desk/TravelOffering)
+    (:foreign-key :community-travel-desk/requestId))
+
+  (relation :community-travel-desk/proposalToRequest
+    (:from :community-travel-desk/BookingProposal)
+    (:to :community-travel-desk/TravelerRequest)
+    (:foreign-key :community-travel-desk/proposalId))
+
+  (relation :community-travel-desk/proposalToOffering
+    (:from :community-travel-desk/BookingProposal)
+    (:to :community-travel-desk/TravelOffering)
+    (:foreign-key :community-travel-desk/proposalId))
+
+  (relation :community-travel-desk/verdictToProposal
+    (:from :community-travel-desk/GovernorVerdict)
+    (:to :community-travel-desk/BookingProposal)
+    (:foreign-key :community-travel-desk/verdictId))
+
+  (relation :community-travel-desk/ledgerToVerdict
+    (:from :community-travel-desk/AuditLedgerEntry)
+    (:to :community-travel-desk/GovernorVerdict)
+    (:foreign-key :community-travel-desk/entryId))
+
+  (action :community-travel-desk/submit-traveler-request
+    (:target :community-travel-desk/TravelerRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new traveler request from an inbound inquiry, initiating the intake pipeline stage."))
+
+  (action :community-travel-desk/generate-booking-proposal
+    (:target :community-travel-desk/BookingProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produces a booking proposal by matching a traveler request against catalog-named offerings, computing total cost and applying discounts."))
+
+  (action :community-travel-desk/evaluate-governor-verdict
+    (:target :community-travel-desk/GovernorVerdict)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the governor's hard invariant checks (offered-op, arithmetic) on a booking proposal and issues a commit/hold/refuse verdict."))
+
+  (action :community-travel-desk/commit-booking-proposal
+    (:target :community-travel-desk/BookingProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a governor-approved booking proposal to committed status, finalizing the reservation."))
+
+  (action :community-travel-desk/record-audit-entry
+    (:target :community-travel-desk/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit record to the ledger for any pipeline stage transition."))
+
+  (action :community-travel-desk/revoke-identity-credential
+    (:target :community-travel-desk/IdentityCredential)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Revokes an active identity credential, preventing further authenticated actions by that subject."))
+
+)

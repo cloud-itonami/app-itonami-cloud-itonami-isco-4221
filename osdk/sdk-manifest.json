@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-422-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco4221",
+  "ontologySha256": "ae03d0557822f0835b7c383fd418d0b0e2f3949f0b118b3c16a1b922d79ad15a",
+  "ontologyMetadataSha256": "47fc3fc40c831b3fda4dbf5d02c0724bd991092b05a342a56d9aea927f20878c",
+  "sdkTreeSha256": "a772c75c7e5d00567c4004d126401ca6683e655a79a213bc35b0b37384e934b4",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "77cfa35d034b51a4eb3d2cb2e6ee4d707d17393a24e5a68b23e5b149ca1f7cd8"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "cb456b04ecd9697d8200753f8653c9b9c134f8a88d8fd97d8061af79648f1638"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "394a2b0eb801c479aaf399bf1cb0f7fb1b41007e41f79c5c864aec5099a32679"
+    },
+    {
+      "path": "sdk/ontology/actions/commitBookingProposal.ts",
+      "sha256": "ecc814b21f96ce26edef836ccfb82f64b064bfcfc5758d796d955e2715601117"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateGovernorVerdict.ts",
+      "sha256": "a7b6176c30d7dfee946fcdca067fe1cd7926ae15c538c27813511468e0b6b513"
+    },
+    {
+      "path": "sdk/ontology/actions/generateBookingProposal.ts",
+      "sha256": "04c4db8ea2863bbef1d5d87e4f6cc474def5ed8964214529bb75f397c61a9270"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAuditEntry.ts",
+      "sha256": "0dc2260f3418575844358bd0b6a6ebb5e52a995490840a0dc1dcf2ba2b9f1350"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeIdentityCredential.ts",
+      "sha256": "21678d402a46adbf719a48438bed1e2de6888fae9fac4aaf297c729cc02ac93a"
+    },
+    {
+      "path": "sdk/ontology/actions/submitTravelerRequest.ts",
+      "sha256": "7e891a0ddadb78f59e08574fb151515cba82fd841229ae5e2640ae712abd1970"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6e5fe241ebeaa2f2800b1625517832846a453e6519e356c7991bf127bcb4edc6"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "64881eda39517cfee01d199acf409ee814c3c10e89519342677879826f028070"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "dc92434060c0a12c3eb247e80fa8e99671d76e1d9bacea17f3914b2eeabcd6e8"
+    },
+    {
+      "path": "sdk/ontology/objects/BookingProposal.ts",
+      "sha256": "dc340d58893dc05dad2d95e39dd2f2c3fa283c730c4d433d4052c12924209313"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorVerdict.ts",
+      "sha256": "a0581d2618184ccaf16107baeed7e9e990e54285669576f34ffa9546a6e94955"
+    },
+    {
+      "path": "sdk/ontology/objects/IdentityCredential.ts",
+      "sha256": "5eb46cb1e190bfcb9c33bca641df51bd4a60929b950ed698ef636d05d654d8c0"
+    },
+    {
+      "path": "sdk/ontology/objects/TravelOffering.ts",
+      "sha256": "113a7d2a182fe8636cb5851576e9f8ca83e1a663fa3f5fccbf18a1bb09cb3441"
+    },
+    {
+      "path": "sdk/ontology/objects/TravelerRequest.ts",
+      "sha256": "edf22e7f4a2255ac43b759c06e41ab5c6252467f6bdb0036f466d59e3741cb7d"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
