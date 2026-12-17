@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-4221" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-422-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.communitytraveldesk" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco4221" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco4221" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Community Travel Desk Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for ISCO-08 4221 Travel Consultants and Clerks, modeling the intake-advise-govern-decide-commit/hold pipeline with hard booking invariants." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/community-travel-desk-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-4221 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-4221: cloud-itonami-isco-4221" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco4221ToRepositoryAnchor",
+    "fromObject": "Isco4221SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco4221ToCanonicalParent",
+    "fromObject": "Isco4221SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-4221-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "TravelerRequest": "requestId",
-  "TravelOffering": "offeringId",
-  "BookingProposal": "proposalId",
-  "GovernorVerdict": "verdictId",
-  "AuditLedgerEntry": "entryId",
-  "IdentityCredential": "credentialId"
+  "Isco4221SchemeEntry": "schemeEntryId",
+  "Isco4221ConceptNode": "conceptNodeId",
+  "Isco4221CrosswalkEdge": "crosswalkEdgeId",
+  "Isco4221Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "submit-traveler-request": {
-    "objectType": "TravelerRequest",
-    "primaryKey": "requestId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco4221SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "generate-booking-proposal": {
-    "objectType": "BookingProposal",
-    "primaryKey": "proposalId"
+  "register-concept-node": {
+    "objectType": "Isco4221ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "evaluate-governor-verdict": {
-    "objectType": "GovernorVerdict",
-    "primaryKey": "verdictId"
-  },
-  "commit-booking-proposal": {
-    "objectType": "BookingProposal",
-    "primaryKey": "proposalId"
-  },
-  "record-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entryId"
-  },
-  "revoke-identity-credential": {
-    "objectType": "IdentityCredential",
-    "primaryKey": "credentialId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco4221CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
