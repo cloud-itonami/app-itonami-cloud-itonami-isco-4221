@@ -8,32 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace submitTravelerRequest {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    budgetCeiling: {
-      displayName: 'BudgetCeiling';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    departureDate: {
-      displayName: 'DepartureDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    destinationLocation: {
-      displayName: 'DestinationLocation';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,32 +53,32 @@ export namespace submitTravelerRequest {
       nullable: false;
       type: 'string';
     };
-    originLocation: {
-      displayName: 'OriginLocation';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    proposalId: {
-      displayName: 'ProposalId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    requestId: {
-      displayName: 'RequestId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    returnDate: {
-      displayName: 'ReturnDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    travelerName: {
-      displayName: 'TravelerName';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -98,16 +98,16 @@ export namespace submitTravelerRequest {
   };
 
   /**
-   * Creates a new traveler request from an inbound inquiry, initiating the intake pipeline stage.
+   * Confirm ISCO-4221 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly budgetCeiling?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly departureDate?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly destinationLocation: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -115,15 +115,15 @@ export namespace submitTravelerRequest {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly originLocation: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposalId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requestId: ActionParam.PrimitiveType<'string'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly returnDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly travelerName: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace submitTravelerRequest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new traveler request from an inbound inquiry, initiating the intake pipeline stage.
+     * Confirm ISCO-4221 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: submitTravelerRequest.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<submitTravelerRequest.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a new traveler request from an inbound inquiry, initiating the intake pipeline stage.
+ * Confirm ISCO-4221 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [budgetCeiling]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [departureDate]
- * @param {ActionParam.PrimitiveType<"string">} destinationLocation
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} originLocation
- * @param {ActionParam.PrimitiveType<"string">} [proposalId]
- * @param {ActionParam.PrimitiveType<"string">} requestId
- * @param {ActionParam.PrimitiveType<"timestamp">} [returnDate]
- * @param {ActionParam.PrimitiveType<"string">} travelerName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface submitTravelerRequest extends ActionDefinition<submitTravelerRequest.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'submitTravelerRequest';
-    description: 'Creates a new traveler request from an inbound inquiry, initiating the intake pipeline stage.';
-    displayName: 'Submit Traveler Request';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISCO-4221 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      TravelerRequest: {
+      Isco4221SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: submitTravelerRequest.ParamsDefinition;
-    rid: 'ri.action.submit-traveler-request';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'submit-traveler-request';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: submitTravelerRequest.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'submitTravelerRequest';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'submit-traveler-request';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const submitTravelerRequest: submitTravelerRequest = {
-  apiName: 'submitTravelerRequest',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'submit-traveler-request',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

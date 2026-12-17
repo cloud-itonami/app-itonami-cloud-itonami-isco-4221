@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TravelOffering } from './TravelOffering.js';
-import type { BookingProposal } from './BookingProposal.js';
+import type { Isco4221ConceptNode } from './Isco4221ConceptNode.js';
+import type { Isco4221Receipt } from './Isco4221Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,53 +18,55 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TravelerRequest {
+export namespace Isco4221SchemeEntry {
   export type PropertyKeys =
-    | 'budgetCeiling'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
-    | 'departureDate'
-    | 'destinationLocation'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'originLocation'
-    | 'proposalId'
-    | 'requestId'
-    | 'returnDate'
-    | 'travelerName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly offeredToRequests: TravelOffering.ObjectSet;
-    readonly proposalForRequest: $SingleLinkAccessor<BookingProposal>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isco4221ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isco4221Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BudgetCeiling'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly budgetCeiling: $PropType['double'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DepartureDate'
-     */
-    readonly departureDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DestinationLocation'
-     */
-    readonly destinationLocation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,33 +88,33 @@ export namespace TravelerRequest {
     /**
      *   property status: active
      *
-     *   display name: 'OriginLocation'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly originLocation: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposalId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestId'
+     *   display name: 'RevisionLabel'
      */
-    readonly requestId: $PropType['string'];
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReturnDate'
+     *   display name: 'SchemeCode'
      */
-    readonly returnDate: $PropType['timestamp'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TravelerName'
+     *   display name: 'SchemeEntryId'
      */
-    readonly travelerName: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -126,35 +130,35 @@ export namespace TravelerRequest {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TravelerRequest, TravelerRequest.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4221SchemeEntry, Isco4221SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TravelerRequest.Props = keyof TravelerRequest.Props,
-  > = $Osdk.Instance<TravelerRequest, OPTIONS, K>;
+    K extends keyof Isco4221SchemeEntry.Props = keyof Isco4221SchemeEntry.Props,
+  > = $Osdk.Instance<Isco4221SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TravelerRequest.Props = keyof TravelerRequest.Props,
+    K extends keyof Isco4221SchemeEntry.Props = keyof Isco4221SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TravelerRequest extends $ObjectTypeDefinition {
+export interface Isco4221SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TravelerRequest';
-  primaryKeyApiName: 'requestId';
+  apiName: 'Isco4221SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TravelerRequest.ObjectSet;
-    props: TravelerRequest.Props;
-    linksType: TravelerRequest.Links;
-    strictProps: TravelerRequest.StrictProps;
-    requiredProps: 'requestId';
-    apiName: 'TravelerRequest';
-    description: 'An inbound travel inquiry submitted by a traveler to the community desk, capturing origin, destination, dates, and budget constraints.';
-    displayName: 'Traveler Request';
+    objectSet: Isco4221SchemeEntry.ObjectSet;
+    props: Isco4221SchemeEntry.Props;
+    linksType: Isco4221SchemeEntry.Links;
+    strictProps: Isco4221SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isco4221SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-4221).';
+    displayName: 'ISCO-4221 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,43 +166,45 @@ export interface TravelerRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      offeredToRequests: $ObjectMetadata.Link<TravelOffering, true>;
-      proposalForRequest: $ObjectMetadata.Link<BookingProposal, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isco4221ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isco4221Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'requestId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BudgetCeiling'
+       *   display name: 'CanonicalParentScheme'
        */
-      budgetCeiling: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DepartureDate'
-       */
-      departureDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DestinationLocation'
-       */
-      destinationLocation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,33 +226,33 @@ export interface TravelerRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OriginLocation'
+       *   display name: 'OntologyVerificationState'
        */
-      originLocation: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestId'
+       *   display name: 'RevisionLabel'
        */
-      requestId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReturnDate'
+       *   display name: 'SchemeCode'
        */
-      returnDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TravelerName'
+       *   display name: 'SchemeEntryId'
        */
-      travelerName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +266,21 @@ export interface TravelerRequest extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TravelerRequest';
+    rid: 'ri.Isco4221SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'requestId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TravelerRequest = {
+export const Isco4221SchemeEntry = {
   type: 'object',
-  apiName: 'TravelerRequest',
+  apiName: 'Isco4221SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'requestId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TravelerRequest',
+    rid: 'ri.Isco4221SchemeEntry',
   },
-} satisfies TravelerRequest & { internalDoNotUseMetadata: { rid: string } } as TravelerRequest;
+} satisfies Isco4221SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isco4221SchemeEntry;

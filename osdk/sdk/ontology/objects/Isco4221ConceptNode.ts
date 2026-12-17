@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TravelerRequest } from './TravelerRequest.js';
-import type { BookingProposal } from './BookingProposal.js';
+import type { Isco4221SchemeEntry } from './Isco4221SchemeEntry.js';
+import type { Isco4221CrosswalkEdge } from './Isco4221CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,53 +16,60 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TravelOffering {
+export namespace Isco4221ConceptNode {
   export type PropertyKeys =
-    | 'basePrice'
-    | 'capacity'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'description'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'offeringId'
-    | 'opName'
-    | 'proposalId'
-    | 'requestId'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly proposalsForOffering: $SingleLinkAccessor<BookingProposal>;
-    readonly requestsForOffering: $SingleLinkAccessor<TravelerRequest>;
+    readonly crosswalkEdges: Isco4221CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4221SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BasePrice'
+     *   display name: 'CanonicalLabel'
      */
-    readonly basePrice: $PropType['double'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Capacity'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacity: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Description'
-     */
-    readonly description: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,33 +91,33 @@ export namespace TravelOffering {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OfferingId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly offeringId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OpName'
+     *   display name: 'ParentConceptCode'
      */
-    readonly opName: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposalId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly requestId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +133,35 @@ export namespace TravelOffering {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TravelOffering, TravelOffering.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4221ConceptNode, Isco4221ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TravelOffering.Props = keyof TravelOffering.Props,
-  > = $Osdk.Instance<TravelOffering, OPTIONS, K>;
+    K extends keyof Isco4221ConceptNode.Props = keyof Isco4221ConceptNode.Props,
+  > = $Osdk.Instance<Isco4221ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TravelOffering.Props = keyof TravelOffering.Props,
+    K extends keyof Isco4221ConceptNode.Props = keyof Isco4221ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TravelOffering extends $ObjectTypeDefinition {
+export interface Isco4221ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TravelOffering';
-  primaryKeyApiName: 'offeringId';
+  apiName: 'Isco4221ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TravelOffering.ObjectSet;
-    props: TravelOffering.Props;
-    linksType: TravelOffering.Links;
-    strictProps: TravelOffering.StrictProps;
-    requiredProps: 'offeringId';
-    apiName: 'TravelOffering';
-    description: 'A catalog-named travel operation (op) that the governor can reach; an op is reachable only by being named in the catalog.';
-    displayName: 'Travel Offering';
+    objectSet: Isco4221ConceptNode.ObjectSet;
+    props: Isco4221ConceptNode.Props;
+    linksType: Isco4221ConceptNode.Links;
+    strictProps: Isco4221ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isco4221ConceptNode';
+    description: 'Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.';
+    displayName: 'ISCO-4221 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,43 +169,49 @@ export interface TravelOffering extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      proposalsForOffering: $ObjectMetadata.Link<BookingProposal, false>;
-      requestsForOffering: $ObjectMetadata.Link<TravelerRequest, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isco4221CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco4221SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'offeringId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BasePrice'
+       *   display name: 'CanonicalLabel'
        */
-      basePrice: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Capacity'
+       *   display name: 'CanonicalTargetId'
        */
-      capacity: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Description'
-       */
-      description: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,33 +233,33 @@ export interface TravelOffering extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'HierarchyDepth'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OfferingId'
+       *   display name: 'OntologyVerificationState'
        */
-      offeringId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OpName'
+       *   display name: 'ParentConceptCode'
        */
-      opName: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestId'
+       *   display name: 'SchemeEntryId'
        */
-      requestId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +273,21 @@ export interface TravelOffering extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TravelOffering';
+    rid: 'ri.Isco4221ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'offeringId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TravelOffering = {
+export const Isco4221ConceptNode = {
   type: 'object',
-  apiName: 'TravelOffering',
+  apiName: 'Isco4221ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'offeringId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TravelOffering',
+    rid: 'ri.Isco4221ConceptNode',
   },
-} satisfies TravelOffering & { internalDoNotUseMetadata: { rid: string } } as TravelOffering;
+} satisfies Isco4221ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isco4221ConceptNode;
